@@ -162,6 +162,10 @@
 			{
 				"name": "dsh",
 				"description": "Show DeepSeek Harness usage commands"
+			},
+			{
+				"name": "devin",
+				"description": "Show Devin CLI usage commands"
 			}
 		]
 	},
@@ -990,6 +994,43 @@
 			"path": ["dsh", "session"],
 			"description": "Show DeepSeek Harness usage grouped by session",
 			"usage": "ccusage dsh session <OPTIONS>",
+			"options": "agent_options"
+		},
+		{
+			"path": ["devin"],
+			"description": "Usage reports for Devin CLI.",
+			"usage": "ccusage devin <COMMANDS>",
+			"commands": [
+				{
+					"name": "daily",
+					"description": "Show Devin CLI usage grouped by date"
+				},
+				{
+					"name": "monthly",
+					"description": "Show Devin CLI usage grouped by month"
+				},
+				{
+					"name": "session",
+					"description": "Show Devin CLI usage grouped by session"
+				}
+			]
+		},
+		{
+			"path": ["devin", "daily"],
+			"description": "Show Devin CLI usage grouped by date",
+			"usage": "ccusage devin daily <OPTIONS>",
+			"options": "agent_period_options"
+		},
+		{
+			"path": ["devin", "monthly"],
+			"description": "Show Devin CLI usage grouped by month",
+			"usage": "ccusage devin monthly <OPTIONS>",
+			"options": "agent_period_options"
+		},
+		{
+			"path": ["devin", "session"],
+			"description": "Show Devin CLI usage grouped by session",
+			"usage": "ccusage devin session <OPTIONS>",
 			"options": "agent_options"
 		}
 	]
