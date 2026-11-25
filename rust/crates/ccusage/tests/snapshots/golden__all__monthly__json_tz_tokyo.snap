@@ -36,9 +36,9 @@ exit: 0
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 7274,
-      "cacheReadTokens": 120106,
-      "inputTokens": 80000,
+      "cacheCreationTokens": 7374,
+      "cacheReadTokens": 125406,
+      "inputTokens": 83000,
       "metadata": {
         "agents": [
           "amp",
@@ -48,6 +48,7 @@ exit: 0
           "codebuff",
           "codex",
           "copilot",
+          "devin",
           "droid",
           "dsh",
           "gemini",
@@ -75,13 +76,13 @@ exit: 0
           "storedCost": 3.25
         },
         {
-          "cacheCreationTokens": 2800,
-          "cacheReadTokens": 35900,
-          "cost": 2.8479880000000004,
-          "inputTokens": 13121,
+          "cacheCreationTokens": 2900,
+          "cacheReadTokens": 36200,
+          "cost": 2.8544530000000004,
+          "inputTokens": 14121,
           "missingPricing": true,
           "modelName": "claude-sonnet-4-20250514",
-          "outputTokens": 3305,
+          "outputTokens": 3505,
           "storedCost": 2.8
         },
         {
@@ -298,6 +299,15 @@ exit: 0
           "outputTokens": 5
         },
         {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 5000,
+          "cost": 0.0,
+          "inputTokens": 2000,
+          "missingPricing": true,
+          "modelName": "swe-2-1-max",
+          "outputTokens": 300
+        },
+        {
           "cacheCreationTokens": 20,
           "cacheReadTokens": 500,
           "cost": 0.0,
@@ -375,18 +385,19 @@ exit: 0
         "kimi-k2-thinking",
         "qwen-mystery-1",
         "qwen3-coder-plus",
+        "swe-2-1-max",
         "unknown"
       ],
-      "outputTokens": 15244,
+      "outputTokens": 15744,
       "period": "2025-12",
-      "totalCost": 9.750657760000001,
-      "totalTokens": 223294
+      "totalCost": 9.757122760000001,
+      "totalTokens": 232194
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 10491,
-      "cacheReadTokens": 1186194,
-      "inputTokens": 1181096,
+      "cacheCreationTokens": 10541,
+      "cacheReadTokens": 1187194,
+      "inputTokens": 1184096,
       "metadata": {
         "agents": [
           "amp",
@@ -396,6 +407,7 @@ exit: 0
           "codebuff",
           "codex",
           "copilot",
+          "devin",
           "droid",
           "dsh",
           "gemini",
@@ -457,12 +469,12 @@ exit: 0
           "outputTokens": 2210
         },
         {
-          "cacheCreationTokens": 300,
-          "cacheReadTokens": 30455,
-          "cost": 0.842055625,
-          "inputTokens": 14108,
+          "cacheCreationTokens": 350,
+          "cacheReadTokens": 31455,
+          "cost": 0.8499931249999999,
+          "inputTokens": 17108,
           "modelName": "gpt-5",
-          "outputTokens": 2817,
+          "outputTokens": 3217,
           "storedCost": 0.8
         },
         {
@@ -1105,10 +1117,10 @@ exit: 0
         "unknown",
         "zcode-mystery-1"
       ],
-      "outputTokens": 38641,
+      "outputTokens": 39041,
       "period": "2026-01",
-      "totalCost": 18.236879114999997,
-      "totalTokens": 2425226
+      "totalCost": 18.244816614999998,
+      "totalTokens": 2429676
     },
     {
       "agent": "all",
@@ -1140,12 +1152,12 @@ exit: 0
     }
   ],
   "totals": {
-    "cacheCreationTokens": 17765,
-    "cacheReadTokens": 1308300,
-    "inputTokens": 1262107,
-    "outputTokens": 54392,
-    "totalCost": 27.990890625,
-    "totalTokens": 2652038,
+    "cacheCreationTokens": 17915,
+    "cacheReadTokens": 1314600,
+    "inputTokens": 1268107,
+    "outputTokens": 55292,
+    "totalCost": 28.005293125,
+    "totalTokens": 2665388,
     "unpricedModels": [
       "GLM-5.3",
       "[openclaw] openclaw-mystery-1",
@@ -1174,6 +1186,7 @@ exit: 0
       "opencode-mystery-1",
       "opus",
       "qwen-mystery-1",
+      "swe-2-1-max",
       "unknown",
       "zcode-mystery-1"
     ]

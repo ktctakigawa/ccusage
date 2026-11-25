@@ -1,0 +1,67 @@
+---
+source: crates/ccusage/tests/golden/mod.rs
+description: COLUMNS=200 ccusage devin session --offline --json --timezone Asia/Tokyo
+---
+exit: 0
+--- stdout ---
+{
+  "sessions": [
+    {
+      "cacheCreationTokens": 150,
+      "cacheReadTokens": 6300,
+      "firstActivity": "2025-12-30T10:00:00.123Z",
+      "inputTokens": 6000,
+      "lastActivity": "2026-01-01T10:00:00.000Z",
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 50,
+          "cacheReadTokens": 1000,
+          "cost": 0.0079375,
+          "inputTokens": 3000,
+          "modelName": "gpt-5",
+          "outputTokens": 400
+        },
+        {
+          "cacheCreationTokens": 100,
+          "cacheReadTokens": 300,
+          "cost": 0.006465,
+          "inputTokens": 1000,
+          "modelName": "claude-sonnet-4-20250514",
+          "outputTokens": 200
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 5000,
+          "cost": 0.0,
+          "inputTokens": 2000,
+          "missingPricing": true,
+          "modelName": "swe-2-1-max",
+          "outputTokens": 300
+        }
+      ],
+      "modelsUsed": [
+        "claude-sonnet-4-20250514",
+        "swe-2-1-max",
+        "gpt-5"
+      ],
+      "outputTokens": 900,
+      "projectPath": "/work/alpha",
+      "sessionId": "session-alpha",
+      "totalCost": 0.0144025,
+      "totalTokens": 13350
+    }
+  ],
+  "totals": {
+    "cacheCreationTokens": 150,
+    "cacheReadTokens": 6300,
+    "inputTokens": 6000,
+    "outputTokens": 900,
+    "totalCost": 0.0144025,
+    "totalTokens": 13350,
+    "unpricedModels": [
+      "swe-2-1-max"
+    ]
+  }
+}
+
+--- stderr ---

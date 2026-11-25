@@ -1,0 +1,68 @@
+---
+source: crates/ccusage/tests/golden/mod.rs
+description: COLUMNS=200 ccusage devin monthly --offline --json --since 20251231 --until 20260101
+---
+exit: 0
+--- stdout ---
+{
+  "monthly": [
+    {
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 5000,
+      "inputTokens": 2000,
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 5000,
+          "cost": 0.0,
+          "inputTokens": 2000,
+          "missingPricing": true,
+          "modelName": "swe-2-1-max",
+          "outputTokens": 300
+        }
+      ],
+      "modelsUsed": [
+        "swe-2-1-max"
+      ],
+      "month": "2025-12",
+      "outputTokens": 300,
+      "totalCost": 0.0,
+      "totalTokens": 7300
+    },
+    {
+      "cacheCreationTokens": 50,
+      "cacheReadTokens": 1000,
+      "inputTokens": 3000,
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 50,
+          "cacheReadTokens": 1000,
+          "cost": 0.0079375,
+          "inputTokens": 3000,
+          "modelName": "gpt-5",
+          "outputTokens": 400
+        }
+      ],
+      "modelsUsed": [
+        "gpt-5"
+      ],
+      "month": "2026-01",
+      "outputTokens": 400,
+      "totalCost": 0.0079375,
+      "totalTokens": 4450
+    }
+  ],
+  "totals": {
+    "cacheCreationTokens": 50,
+    "cacheReadTokens": 6000,
+    "inputTokens": 5000,
+    "outputTokens": 700,
+    "totalCost": 0.0079375,
+    "totalTokens": 11750,
+    "unpricedModels": [
+      "swe-2-1-max"
+    ]
+  }
+}
+
+--- stderr ---

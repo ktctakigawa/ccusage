@@ -1326,6 +1326,42 @@ exit: 0
       "totalTokens": 12200
     },
     {
+      "agent": "devin",
+      "cacheCreationTokens": 50,
+      "cacheReadTokens": 6000,
+      "inputTokens": 5000,
+      "metadata": {
+        "lastActivity": "2026-01-01T10:00:00.000Z"
+      },
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 50,
+          "cacheReadTokens": 1000,
+          "cost": 0.0079375,
+          "inputTokens": 3000,
+          "modelName": "gpt-5",
+          "outputTokens": 400
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 5000,
+          "cost": 0.0,
+          "inputTokens": 2000,
+          "missingPricing": true,
+          "modelName": "swe-2-1-max",
+          "outputTokens": 300
+        }
+      ],
+      "modelsUsed": [
+        "swe-2-1-max",
+        "gpt-5"
+      ],
+      "outputTokens": 700,
+      "period": "session-alpha",
+      "totalCost": 0.0079375,
+      "totalTokens": 11750
+    },
+    {
       "agent": "copilot",
       "cacheCreationTokens": 0,
       "cacheReadTokens": 800,
@@ -3060,12 +3096,12 @@ exit: 0
     }
   ],
   "totals": {
-    "cacheCreationTokens": 9001,
-    "cacheReadTokens": 568414,
-    "inputTokens": 871119,
-    "outputTokens": 31213,
-    "totalCost": 15.016174800000005,
-    "totalTokens": 1485779,
+    "cacheCreationTokens": 9051,
+    "cacheReadTokens": 574414,
+    "inputTokens": 876119,
+    "outputTokens": 31913,
+    "totalCost": 15.024112300000006,
+    "totalTokens": 1497529,
     "unpricedModels": [
       "GLM-5.3",
       "[openclaw] openclaw-mystery-1",
@@ -3089,6 +3125,7 @@ exit: 0
       "mystery-model-9000",
       "opencode-mystery-1",
       "opus",
+      "swe-2-1-max",
       "unknown",
       "zcode-mystery-1"
     ]
