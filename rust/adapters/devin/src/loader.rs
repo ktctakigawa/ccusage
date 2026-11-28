@@ -27,7 +27,7 @@ pub(crate) fn load_entries_for_context(cx: &LoadContext<'_>) -> Result<Vec<Loade
     let shared = cx.shared;
     let pricing = cx.pricing.table(cx.shared.mode);
     let tz = cx.window.timezone();
-    let db_paths = db_paths(shared)?;
+    let db_paths = db_paths(shared, cx.diagnostics)?;
     let loaded = load_entries_from_databases(&db_paths, tz, shared, pricing, cx.diagnostics);
     let mut entries: Vec<_> = dedupe_first_wins(loaded, |(id, _)| id.clone())
         .into_iter()
@@ -291,6 +291,60 @@ mod tests {
             let entries =
                 testing::entries(&crate::SOURCE, &shared(), Default::default(), None).unwrap();
             assert!(entries.is_empty());
+        });
+    }
+
+    #[test]
+    fn merges_and_deduplicates_entries_across_discovered_databases() {
+        let fixture = fs_fixture!({});
+        let default_db = fixture.path("home/.local/share/devin/cli/sessions.db");
+        let variant_db = fixture.path("home/.local/share/devin-switch/max/devin/cli/sessions.db");
+        for path in [&default_db, &variant_db] {
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            create_db(path);
+        }
+        let db = sqlite::open(&default_db).unwrap();
+        insert_session(&db, "session-a", "/workspace/project-a", "");
+        insert_assistant(&db, 1, "session-a", "assistant-a", 100, 10, 250);
+        insert_assistant(&db, 2, "session-a", "assistant-shared", 7, 3, 11);
+        drop(db);
+        let db = sqlite::open(&variant_db).unwrap();
+        insert_session(&db, "session-b", "/workspace/project-b", "");
+        insert_assistant(&db, 1, "session-b", "assistant-b", 200, 20, 500);
+        insert_assistant(&db, 2, "session-b", "assistant-shared", 7, 3, 11);
+        drop(db);
+
+        Environment::with_vars([
+            (DEVIN_DB_ENV, None),
+            ("XDG_DATA_HOME", None),
+            ("HOME", Some(fixture.path("home").into_os_string())),
+            ("USERPROFILE", None),
+            ("HOMEDRIVE", None),
+            ("HOMEPATH", None),
+        ])
+        .run(|| {
+            let entries =
+                testing::entries(&crate::SOURCE, &shared(), Default::default(), None).unwrap();
+
+            assert_eq!(entries.len(), 3);
+            let mut ids: Vec<_> = entries
+                .iter()
+                .map(|entry| entry.message_id.as_deref().unwrap())
+                .collect();
+            ids.sort_unstable();
+            assert_eq!(ids, ["assistant-a", "assistant-b", "assistant-shared"]);
+            let input_total: u64 = entries.iter().map(|entry| entry.usage.input_tokens).sum();
+            assert_eq!(input_total, 307);
+            let shared_entry = entries
+                .iter()
+                .find(|entry| entry.message_id.as_deref() == Some("assistant-shared"))
+                .unwrap();
+            assert_eq!(shared_entry.usage.input_tokens, 7);
+            let variant_entry = entries
+                .iter()
+                .find(|entry| entry.message_id.as_deref() == Some("assistant-b"))
+                .unwrap();
+            assert_eq!(variant_entry.project_path.as_ref(), "/workspace/project-b");
         });
     }
 }
