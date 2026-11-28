@@ -94,7 +94,7 @@ ccusage reads from local coding CLI data directories:
 | Grok Build CLI   | `grok`        | `${GROK_HOME:-~/.grok}`                                                                                   |
 | ZCode            | `zcode`       | `${ZCODE_HOME:-~/.zcode}`                                                                                 |
 | DeepSeek Harness | `dsh`         | `${DSH_HOME:-~/.dsh}`                                                                                     |
-| Devin CLI        | `devin`       | `${XDG_DATA_HOME:-~/.local/share}/devin/cli/sessions.db` or `CHISEL_SESSION_DB`                            |
+| Devin CLI        | `devin`       | `${XDG_DATA_HOME:-~/.local/share}/devin/cli/sessions.db` and `devin-switch` accounts, or `CHISEL_SESSION_DB` |
 
 For OpenCode, `${XDG_DATA_HOME:-$HOME/.local/share}/opencode` is the default-path fallback. When set, `OPENCODE_DATA_DIR` overrides that path; an explicitly empty value disables fallback discovery.
 

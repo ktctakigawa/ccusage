@@ -7,11 +7,25 @@ unified reports.
 ## Data source
 
 ```text
-$XDG_DATA_HOME/devin/cli/sessions.db   # or ~/.local/share/devin/cli/sessions.db
+$XDG_DATA_HOME/devin/cli/sessions.db            # or ~/.local/share/devin/cli/sessions.db
+~/.local/share/devin-switch/*/devin/cli/sessions.db
 ```
 
-On Windows the default is `%APPDATA%\devin\cli\sessions.db`. A non-empty
-`CHISEL_SESSION_DB` names the exact database file to read.
+On Windows the default is `%APPDATA%\devin\cli\sessions.db`.
+
+Devin CLI accounts that keep their own data directory each get their own
+`sessions.db`: the `devin-switch` launcher points `XDG_DATA_HOME` at
+`~/.local/share/devin-switch/<account>` per account, while the default location
+keeps serving the remaining account. Every database found in these locations is
+merged into one report, with generations deduplicated across databases by
+`message_id`.
+
+A non-empty `CHISEL_SESSION_DB` names the exact database file to read instead.
+Devin CLI itself exports this variable into every session shell pointing at the
+running instance's database, so when the file is one of the discovered locations
+the variable changes nothing and the merged report is still produced. Point it
+at a database outside the discovered locations, such as a copied or archived
+file, to report on that file alone.
 
 The adapter joins `message_nodes` to `sessions` and reads only the session id,
 working directory/model metadata, insertion timestamp, and serialized chat

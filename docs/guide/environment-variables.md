@@ -29,7 +29,7 @@ ccusage detects supported data source files from conventional locations by defau
 | `GROK_HOME`                       | Grok Build CLI   | `~/.grok`                                                |
 | `ZCODE_HOME`                      | ZCode            | `~/.zcode`                                               |
 | `DSH_HOME`                        | DeepSeek Harness | `~/.dsh`                                                 |
-| `CHISEL_SESSION_DB`               | Devin CLI        | `${XDG_DATA_HOME:-~/.local/share}/devin/cli/sessions.db` |
+| `CHISEL_SESSION_DB`               | Devin CLI        | `${XDG_DATA_HOME:-~/.local/share}/devin/cli/sessions.db` and `~/.local/share/devin-switch` accounts |
 
 Example:
 
@@ -60,7 +60,7 @@ ccusage daily
 
 For example, `GOOSE_PATH_ROOT="/path/to/goose"` reads `/path/to/goose/data/sessions/sessions.db`.
 
-`CHISEL_SESSION_DB` is a file path rather than a directory list.
+`CHISEL_SESSION_DB` is a file path rather than a directory list. Devin CLI exports it into every session shell pointing at the running instance's database; when that file is one of the discovered locations the variable changes nothing and all databases are still merged. Set it to a database outside the discovered locations, such as a copied or archived file, to report on that file alone. See [Devin CLI](/guide/devin/) for the discovered locations.
 
 For directory variables, a blank override falls back to the default locations, and a leading `~` expands to the home directory. Empty list entries, directories that do not exist, and missing explicit files are skipped. Canonical duplicates of these directory roots are read once. Without a home directory or a configured location, these sources have no default roots. A non-empty `ZCODE_HOME` containing only invalid roots does not fall back to `~/.zcode`.
 

@@ -22,15 +22,30 @@ By default, ccusage reads:
 
 ```text
 ${XDG_DATA_HOME:-~/.local/share}/devin/cli/sessions.db
+~/.local/share/devin-switch/*/devin/cli/sessions.db
 ```
 
-On Windows, the default is `%APPDATA%\devin\cli\sessions.db`. Set
-`CHISEL_SESSION_DB` to the exact database file when Devin CLI uses a different
-location:
+On Windows, the default is `%APPDATA%\devin\cli\sessions.db`.
+
+Accounts with their own data directory keep their own database. The
+`devin-switch` launcher points `XDG_DATA_HOME` at
+`~/.local/share/devin-switch/<account>` per account while the default location
+keeps serving the remaining account. ccusage merges every database it finds in
+these locations into one report and counts each generation once across all of
+them.
+
+Set `CHISEL_SESSION_DB` to the exact database file when you want to report on
+one database alone, such as a copied or archived file outside the discovered
+locations:
 
 ```bash
 CHISEL_SESSION_DB=/path/to/sessions.db ccusage devin daily
 ```
+
+Devin CLI exports `CHISEL_SESSION_DB` into every session shell pointing at the
+running instance's database. When that file is one of the discovered locations
+the variable changes nothing, so reports run inside a Devin session still merge
+all databases.
 
 The database stores session metadata in `sessions` and a branching message graph
 in `message_nodes`. Assistant message rows carry usage in
