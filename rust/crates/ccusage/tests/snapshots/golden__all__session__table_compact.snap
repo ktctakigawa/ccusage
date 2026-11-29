@@ -182,6 +182,10 @@ exit: 0
 │          │                    │ - sonnet-4                │            │           │             │
 │          │                    │ - zcode-mystery-1         │            │           │             │
 ├──────────┼────────────────────┼───────────────────────────┼────────────┼───────────┼─────────────┤
+│ session… │ Devin CLI          │ - gpt-5                   │      6,000 │       900 │       $0.01 │
+│          │                    │ - sonnet-4                │            │           │             │
+│          │                    │ - swe-2-1-max             │            │           │             │
+├──────────┼────────────────────┼───────────────────────────┼────────────┼───────────┼─────────────┤
 │ session… │ Kimi               │ - kimi-for-coding         │      1,900 │       900 │       $0.01 │
 │          │                    │ - sonnet-4                │            │           │             │
 ├──────────┼────────────────────┼───────────────────────────┼────────────┼───────────┼─────────────┤
@@ -475,7 +479,7 @@ exit: 0
 ├──────────┼────────────────────┼───────────────────────────┼────────────┼───────────┼─────────────┤
 │ trace-o… │ GitHub Copilot CLI │ - unknown                 │         40 │         4 │       $0.00 │
 ├──────────┼────────────────────┼───────────────────────────┼────────────┼───────────┼─────────────┤
-│ Total    │                    │                           │  1,262,732 │    54,494 │      $28.77 │
+│ Total    │                    │                           │  1,268,732 │    55,394 │      $28.79 │
 └──────────┴────────────────────┴───────────────────────────┴────────────┴───────────┴─────────────┘
 
 --- stderr ---
@@ -506,6 +510,7 @@ WARN  Missing embedded pricing for mystery-model-9000; cost excludes this model.
 WARN  Missing embedded pricing for opencode-mystery-1; cost excludes this model. Run without --offline or update ccusage after pricing is added.
 WARN  Missing embedded pricing for opus; cost excludes this model. Run without --offline or update ccusage after pricing is added.
 WARN  Missing embedded pricing for qwen-mystery-1; cost excludes this model. Run without --offline or update ccusage after pricing is added.
+WARN  Missing embedded pricing for swe-2-1-max; cost excludes this model. Run without --offline or update ccusage after pricing is added.
 WARN  Missing embedded pricing for unknown; cost excludes this model. Run without --offline or update ccusage after pricing is added.
 WARN  Missing embedded pricing for zcode-mystery-1; cost excludes this model. Run without --offline or update ccusage after pricing is added.
 

@@ -15,6 +15,7 @@ ccusage-adapter-claude = { path = "adapters/claude" }
 ccusage-adapter-cline = { path = "adapters/cline" }
 ccusage-adapter-codebuff = { path = "adapters/codebuff" }
 ccusage-adapter-codex = { path = "adapters/codex" }
+ccusage-adapter-devin = { path = "adapters/devin" }
 ccusage-adapter-common = { path = "adapters/common" }
 ccusage-adapter-copilot = { path = "adapters/copilot" }
 ccusage-adapter-droid = { path = "adapters/droid" }

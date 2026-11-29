@@ -6,12 +6,12 @@ exit: 0
 --- stdout ---
 {
   "totals": {
-    "cacheCreationTokens": 9001,
-    "cacheReadTokens": 668794,
-    "inputTokens": 1070549,
-    "outputTokens": 33097,
-    "totalCost": 15.246333500000002,
-    "totalTokens": 1787423,
+    "cacheCreationTokens": 9051,
+    "cacheReadTokens": 674794,
+    "inputTokens": 1075549,
+    "outputTokens": 33797,
+    "totalCost": 15.254271000000003,
+    "totalTokens": 1799173,
     "unpricedModels": [
       "GLM-5.3",
       "[openclaw] openclaw-mystery-1",
@@ -35,6 +35,7 @@ exit: 0
       "mystery-model-9000",
       "opencode-mystery-1",
       "opus",
+      "swe-2-1-max",
       "unknown",
       "zcode-mystery-1"
     ]
@@ -42,9 +43,9 @@ exit: 0
   "weekly": [
     {
       "agent": "all",
-      "cacheCreationTokens": 9001,
-      "cacheReadTokens": 668794,
-      "inputTokens": 1070549,
+      "cacheCreationTokens": 9051,
+      "cacheReadTokens": 674794,
+      "inputTokens": 1075549,
       "metadata": {
         "agents": [
           "amp",
@@ -54,6 +55,7 @@ exit: 0
           "codebuff",
           "codex",
           "copilot",
+          "devin",
           "droid",
           "dsh",
           "gemini",
@@ -126,12 +128,12 @@ exit: 0
           "storedCost": 0.6000000000000001
         },
         {
-          "cacheCreationTokens": 300,
-          "cacheReadTokens": 30685,
-          "cost": 0.57183625,
-          "inputTokens": 13020,
+          "cacheCreationTokens": 350,
+          "cacheReadTokens": 31685,
+          "cost": 0.57977375,
+          "inputTokens": 16020,
           "modelName": "gpt-5",
-          "outputTokens": 2798,
+          "outputTokens": 3198,
           "storedCost": 0.53
         },
         {
@@ -483,6 +485,15 @@ exit: 0
           "outputTokens": 30
         },
         {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 5000,
+          "cost": 0.0,
+          "inputTokens": 2000,
+          "missingPricing": true,
+          "modelName": "swe-2-1-max",
+          "outputTokens": 300
+        },
+        {
           "cacheCreationTokens": 20,
           "cacheReadTokens": 500,
           "cost": 0.0,
@@ -686,13 +697,14 @@ exit: 0
         "qwen-mystery-1",
         "qwen/qwen3-coder",
         "qwen3-coder-plus",
+        "swe-2-1-max",
         "unknown",
         "zcode-mystery-1"
       ],
-      "outputTokens": 33097,
+      "outputTokens": 33797,
       "period": "2025-12-29",
-      "totalCost": 15.246333500000002,
-      "totalTokens": 1787423
+      "totalCost": 15.254271000000003,
+      "totalTokens": 1799173
     }
   ]
 }

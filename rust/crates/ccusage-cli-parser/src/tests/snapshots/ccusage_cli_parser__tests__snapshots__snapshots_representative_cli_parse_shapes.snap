@@ -1,5 +1,6 @@
 ---
 source: crates/ccusage-cli-parser/src/tests/snapshots.rs
+assertion_line: 268
 expression: cases
 ---
 [
@@ -382,6 +383,36 @@ expression: cases
           "until": null
         },
         "type": "dsh"
+      }
+    }
+  },
+  {
+    "case": "devin weekly",
+    "cli": {
+      "command": {
+        "byAgent": false,
+        "codexSpeed": "Auto",
+        "kind": "Weekly",
+        "openClawPath": null,
+        "piPath": null,
+        "sections": null,
+        "shared": {
+          "breakdown": false,
+          "color": "Auto",
+          "compact": false,
+          "debug": false,
+          "debugSamples": 5,
+          "jq": null,
+          "json": true,
+          "mode": "Auto",
+          "offline": false,
+          "order": "Asc",
+          "since": null,
+          "singleThread": false,
+          "timezone": null,
+          "until": null
+        },
+        "type": "devin"
       }
     }
   },

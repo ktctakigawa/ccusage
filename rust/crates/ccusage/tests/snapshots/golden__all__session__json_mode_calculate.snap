@@ -1167,6 +1167,51 @@ exit: 0
       "totalTokens": 5870
     },
     {
+      "agent": "devin",
+      "cacheCreationTokens": 150,
+      "cacheReadTokens": 6300,
+      "inputTokens": 6000,
+      "metadata": {
+        "lastActivity": "2026-01-01T10:00:00.000Z"
+      },
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 50,
+          "cacheReadTokens": 1000,
+          "cost": 0.0079375,
+          "inputTokens": 3000,
+          "modelName": "gpt-5",
+          "outputTokens": 400
+        },
+        {
+          "cacheCreationTokens": 100,
+          "cacheReadTokens": 300,
+          "cost": 0.006465,
+          "inputTokens": 1000,
+          "modelName": "claude-sonnet-4-20250514",
+          "outputTokens": 200
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 5000,
+          "cost": 0.0,
+          "inputTokens": 2000,
+          "missingPricing": true,
+          "modelName": "swe-2-1-max",
+          "outputTokens": 300
+        }
+      ],
+      "modelsUsed": [
+        "claude-sonnet-4-20250514",
+        "swe-2-1-max",
+        "gpt-5"
+      ],
+      "outputTokens": 900,
+      "period": "session-alpha",
+      "totalCost": 0.0144025,
+      "totalTokens": 13350
+    },
+    {
       "agent": "kimi",
       "cacheCreationTokens": 200,
       "cacheReadTokens": 9000,
@@ -5422,12 +5467,12 @@ exit: 0
     }
   ],
   "totals": {
-    "cacheCreationTokens": 17825,
-    "cacheReadTokens": 1309170,
-    "inputTokens": 1261722,
-    "outputTokens": 54374,
-    "totalCost": 4.208409625000006,
-    "totalTokens": 2652585,
+    "cacheCreationTokens": 17975,
+    "cacheReadTokens": 1315470,
+    "inputTokens": 1267722,
+    "outputTokens": 55274,
+    "totalCost": 4.222812125000006,
+    "totalTokens": 2665935,
     "unpricedModels": [
       "GLM-5.3",
       "[openclaw] openclaw-mystery-1",
@@ -5456,6 +5501,7 @@ exit: 0
       "opencode-mystery-1",
       "opus",
       "qwen-mystery-1",
+      "swe-2-1-max",
       "unknown",
       "zcode-mystery-1"
     ]
