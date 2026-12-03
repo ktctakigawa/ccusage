@@ -121,20 +121,20 @@ fn home_env(home: &std::path::Path, xdg_data_home: Option<std::ffi::OsString>) -
 }
 
 #[test]
-fn discovers_devin_switch_variant_databases_alongside_the_default() {
+fn discovers_profile_databases_alongside_the_default() {
     let fixture = fs_fixture!({
         "home/.local/share/devin/cli/sessions.db": "database",
-        "home/.local/share/devin-switch/max/devin/cli/sessions.db": "database",
-        "home/.local/share/devin-switch/extra/devin/cli/sessions.db": "database",
-        "home/.local/share/devin-switch/empty/.keep": "placeholder",
+        "home/.local/share/profiles/max/devin/cli/sessions.db": "database",
+        "home/.local/share/profiles/extra/devin/cli/sessions.db": "database",
+        "home/.local/share/profiles/empty/.keep": "placeholder",
     });
     home_env(&fixture.path("home"), None).run(|| {
         assert_eq!(
             db_paths(&shared(), &Diagnostics::new("devin")).unwrap(),
             vec![
                 fixture.path("home/.local/share/devin/cli/sessions.db"),
-                fixture.path("home/.local/share/devin-switch/extra/devin/cli/sessions.db"),
-                fixture.path("home/.local/share/devin-switch/max/devin/cli/sessions.db"),
+                fixture.path("home/.local/share/profiles/extra/devin/cli/sessions.db"),
+                fixture.path("home/.local/share/profiles/max/devin/cli/sessions.db"),
             ]
         );
         assert!(has_data());
@@ -145,13 +145,13 @@ fn discovers_devin_switch_variant_databases_alongside_the_default() {
 fn xdg_data_home_inside_a_variant_lists_each_database_once() {
     let fixture = fs_fixture!({
         "home/.local/share/devin/cli/sessions.db": "database",
-        "home/.local/share/devin-switch/max/devin/cli/sessions.db": "database",
+        "home/.local/share/profiles/max/devin/cli/sessions.db": "database",
     });
     home_env(
         &fixture.path("home"),
         Some(
             fixture
-                .path("home/.local/share/devin-switch/max")
+                .path("home/.local/share/profiles/max")
                 .into_os_string(),
         ),
     )
@@ -159,7 +159,7 @@ fn xdg_data_home_inside_a_variant_lists_each_database_once() {
         assert_eq!(
             db_paths(&shared(), &Diagnostics::new("devin")).unwrap(),
             vec![
-                fixture.path("home/.local/share/devin-switch/max/devin/cli/sessions.db"),
+                fixture.path("home/.local/share/profiles/max/devin/cli/sessions.db"),
                 fixture.path("home/.local/share/devin/cli/sessions.db"),
             ]
         );
@@ -171,7 +171,7 @@ fn configured_database_path_excludes_discovered_databases() {
     let fixture = fs_fixture!({
         "configured.db": "database",
         "home/.local/share/devin/cli/sessions.db": "database",
-        "home/.local/share/devin-switch/max/devin/cli/sessions.db": "database",
+        "home/.local/share/profiles/max/devin/cli/sessions.db": "database",
     });
     Environment::with_vars([
         (
@@ -196,14 +196,14 @@ fn configured_database_path_excludes_discovered_databases() {
 fn configured_path_naming_a_discovered_database_still_merges_all_databases() {
     let fixture = fs_fixture!({
         "home/.local/share/devin/cli/sessions.db": "database",
-        "home/.local/share/devin-switch/max/devin/cli/sessions.db": "database",
+        "home/.local/share/profiles/max/devin/cli/sessions.db": "database",
     });
     Environment::with_vars([
         (
             DEVIN_DB_ENV,
             Some(
                 fixture
-                    .path("home/.local/share/devin-switch/max/devin/cli/sessions.db")
+                    .path("home/.local/share/profiles/max/devin/cli/sessions.db")
                     .into_os_string(),
             ),
         ),
@@ -211,7 +211,7 @@ fn configured_path_naming_a_discovered_database_still_merges_all_databases() {
             XDG_DATA_HOME_ENV,
             Some(
                 fixture
-                    .path("home/.local/share/devin-switch/max")
+                    .path("home/.local/share/profiles/max")
                     .into_os_string(),
             ),
         ),
@@ -224,7 +224,7 @@ fn configured_path_naming_a_discovered_database_still_merges_all_databases() {
         assert_eq!(
             db_paths(&shared(), &Diagnostics::new("devin")).unwrap(),
             vec![
-                fixture.path("home/.local/share/devin-switch/max/devin/cli/sessions.db"),
+                fixture.path("home/.local/share/profiles/max/devin/cli/sessions.db"),
                 fixture.path("home/.local/share/devin/cli/sessions.db"),
             ]
         );

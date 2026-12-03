@@ -1,6 +1,5 @@
-use std::path::PathBuf;
+use std::{collections::HashSet, path::PathBuf};
 
-use ccusage_adapter_common::dir_entries;
 use ccusage_core::{Diagnostics, cli::environment::Environment};
 
 use crate::{Result, cli::SharedArgs, debug_log};
@@ -15,50 +14,57 @@ fn configured_db_path(environment: &Environment) -> Option<PathBuf> {
         .map(PathBuf::from)
 }
 
-fn default_db_path(environment: &Environment) -> Option<PathBuf> {
+fn data_roots(environment: &Environment) -> Vec<PathBuf> {
     #[cfg(windows)]
-    let data_root = environment
+    let data_roots = environment
         .var_os("APPDATA")
         .filter(|value| !value.is_empty())
         .map(PathBuf::from)
         .or_else(|| {
             crate::cli::home::home_dir_in(environment)
                 .map(|home| home.join("AppData").join("Roaming"))
-        });
+        })
+        .into_iter()
+        .collect();
     #[cfg(not(windows))]
-    let data_root = environment
+    let data_roots = environment
         .var_os(XDG_DATA_HOME_ENV)
         .map(PathBuf::from)
         .filter(|path| path.is_absolute())
-        .or_else(|| {
-            crate::cli::home::home_dir_in(environment).map(|home| home.join(".local").join("share"))
-        });
-    data_root.map(|root| root.join("devin").join("cli").join("sessions.db"))
+        .into_iter()
+        .chain(
+            crate::cli::home::home_dir_in(environment)
+                .map(|home| home.join(".local").join("share")),
+        )
+        .collect();
+    data_roots
 }
 
-// NOTE(2026-11-28): devin-switch (a per-account launcher) points XDG_DATA_HOME at
-// ~/.local/share/devin-switch/<account>, so each account keeps its own sessions.db. The
-// home-anchored default is collected even when XDG_DATA_HOME is set so that accounts using
-// the default location are not dropped, and every variant directory is merged as well.
 fn collect_db_paths(environment: &Environment, diagnostics: &Diagnostics) -> Vec<PathBuf> {
-    let mut identities = std::collections::HashSet::new();
-    let mut paths = Vec::new();
-    let mut push = |path: PathBuf| {
-        if path.is_file() && identities.insert(crate::cli::home::path_identity(&path)) {
-            paths.push(path);
+    let mut pending = data_roots(environment);
+    let mut visited = HashSet::new();
+    let mut databases = Vec::new();
+    while let Some(dir) = pending.pop() {
+        if !visited.insert(crate::cli::home::path_identity(&dir)) {
+            continue;
         }
-    };
-    if let Some(default) = default_db_path(environment) {
-        push(default);
-    }
-    if let Some(home) = crate::cli::home::home_dir_in(environment) {
-        let data = home.join(".local").join("share");
-        push(data.join("devin").join("cli").join("sessions.db"));
-        for (variant, _) in dir_entries(&data.join("devin-switch"), diagnostics) {
-            push(variant.join("devin").join("cli").join("sessions.db"));
+        if dir.ends_with("devin/cli") {
+            let db = dir.join("sessions.db");
+            if db.is_file() {
+                databases.push(db);
+            }
+            continue;
         }
+        pending.extend(
+            ccusage_adapter_common::dir_entries(&dir, diagnostics)
+                .into_iter()
+                .filter_map(|(path, kind)| kind.is_dir().then_some(path)),
+        );
     }
-    paths
+    databases.sort();
+    let mut seen = HashSet::new();
+    databases.retain(|path| seen.insert(crate::cli::home::path_identity(path)));
+    databases
 }
 
 pub(super) fn db_paths(shared: &SharedArgs, diagnostics: &Diagnostics) -> Result<Vec<PathBuf>> {
