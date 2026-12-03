@@ -353,6 +353,7 @@ fn isolated_source_environment_with_pi_agent_dir(
         ("ANTIGRAVITY_DATA_DIR", None),
         ("CLINE_DATA_DIR", None),
         ("DSH_HOME", None),
+        ("CHISEL_SESSION_DB", None),
         ("APPDATA", None),
         (
             "XDG_CONFIG_HOME",
