@@ -50,7 +50,7 @@ another message node or session. Copies keep the same `message_id`, so ccusage
 counts each generation once. Alternative branch generations have distinct
 message IDs and remain separate model calls.
 
-The database does not provide a trustworthy per-event cost or credit record.
+Cognition records no per-event cost in this database and publishes no prices for its internal models. Token counts remain available when costs cannot be estimated.
 `--mode display` therefore shows zero cost. `--mode calculate` and `auto`
 estimate cost from the shared model pricing map using the recorded
 `generation_model`. Devin-specific models that are not present in the pricing
