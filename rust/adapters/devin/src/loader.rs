@@ -27,7 +27,7 @@ pub(crate) fn load_entries_for_context(cx: &LoadContext<'_>) -> Result<Vec<Loade
     let shared = cx.shared;
     let pricing = cx.pricing.table(cx.shared.mode);
     let tz = cx.window.timezone();
-    let db_paths = db_paths(shared, cx.diagnostics)?;
+    let db_paths = db_paths()?;
     let loaded = load_entries_from_databases(&db_paths, tz, shared, pricing, cx.diagnostics);
     let mut entries: Vec<_> = dedupe_first_wins(loaded, |(id, _)| id.clone())
         .into_iter()

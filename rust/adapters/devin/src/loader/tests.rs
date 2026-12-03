@@ -2,7 +2,7 @@ use ccusage_adapter_common::testing;
 use ccusage_core::cli::{CostMode, SharedArgs};
 use ccusage_test_support::{Environment, fs_fixture};
 
-use super::super::paths::DEVIN_DB_ENV;
+use super::super::paths::DEVIN_DATA_DIR;
 
 fn create_db(path: &std::path::Path) {
     let db = sqlite::open(path).unwrap();
@@ -88,7 +88,7 @@ fn shared() -> SharedArgs {
 fn loads_usage_and_deduplicates_copied_message_rows() {
     let fixture = fs_fixture!({});
     let db = fixture_db(&fixture);
-    Environment::with_var(DEVIN_DB_ENV, db).run(|| {
+    Environment::with_var(DEVIN_DATA_DIR, db.parent().unwrap()).run(|| {
         let entries =
             testing::entries(&crate::SOURCE, &shared(), Default::default(), None).unwrap();
 
@@ -122,7 +122,7 @@ fn session_model_is_used_when_generation_model_is_absent() {
     .unwrap();
     drop(db);
 
-    Environment::with_var(DEVIN_DB_ENV, path).run(|| {
+    Environment::with_var(DEVIN_DATA_DIR, path.parent().unwrap()).run(|| {
         let entries =
             testing::entries(&crate::SOURCE, &shared(), Default::default(), None).unwrap();
         assert_eq!(entries.len(), 1);
@@ -138,7 +138,7 @@ fn unsupported_schema_is_reported_without_entries() {
     db.execute("CREATE TABLE unrelated (id TEXT)").unwrap();
     drop(db);
 
-    Environment::with_var(DEVIN_DB_ENV, path).run(|| {
+    Environment::with_var(DEVIN_DATA_DIR, path.parent().unwrap()).run(|| {
         let entries =
             testing::entries(&crate::SOURCE, &shared(), Default::default(), None).unwrap();
         assert!(entries.is_empty());
@@ -146,10 +146,10 @@ fn unsupported_schema_is_reported_without_entries() {
 }
 
 #[test]
-fn merges_and_deduplicates_entries_across_discovered_databases() {
+fn merges_and_deduplicates_entries_across_configured_databases() {
     let fixture = fs_fixture!({});
-    let default_db = fixture.path("home/.local/share/devin/cli/sessions.db");
-    let variant_db = fixture.path("home/.local/share/devin-switch/max/devin/cli/sessions.db");
+    let default_db = fixture.path("first/sessions.db");
+    let variant_db = fixture.path("second/sessions.db");
     for path in [&default_db, &variant_db] {
         std::fs::create_dir_all(path.parent().unwrap()).unwrap();
         create_db(path);
@@ -165,15 +165,12 @@ fn merges_and_deduplicates_entries_across_discovered_databases() {
     insert_assistant(&db, 2, "session-b", "assistant-shared", 7, 3, 11);
     drop(db);
 
-    Environment::with_vars([
-        (DEVIN_DB_ENV, None),
-        ("XDG_DATA_HOME", None),
-        ("HOME", Some(fixture.path("home").into_os_string())),
-        ("USERPROFILE", None),
-        ("HOMEDRIVE", None),
-        ("HOMEPATH", None),
-    ])
-    .run(|| {
+    let roots = format!(
+        "{},{}",
+        fixture.path("first").display(),
+        fixture.path("second").display()
+    );
+    Environment::with_var(DEVIN_DATA_DIR, roots).run(|| {
         let entries =
             testing::entries(&crate::SOURCE, &shared(), Default::default(), None).unwrap();
 

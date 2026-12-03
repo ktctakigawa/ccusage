@@ -187,7 +187,7 @@ If ccusage shows no data, check:
    - Grok Build CLI: `${GROK_HOME:-~/.grok}`
    - ZCode: `${ZCODE_HOME:-~/.zcode}/cli/db/db.sqlite`
    - DeepSeek Harness: `${DSH_HOME:-~/.dsh}/sessions/`
-   - Devin CLI: `${XDG_DATA_HOME:-~/.local/share}/devin/cli/sessions.db` and `~/.local/share/devin-switch` accounts (merged), or `CHISEL_SESSION_DB`
+   - Devin CLI: `${XDG_DATA_HOME:-~/.local/share}/devin/cli/sessions.db` or `DEVIN_DATA_DIR` (focused reports only)
 
 ### Custom Data Directory
 
@@ -214,7 +214,7 @@ export COPILOT_OTEL_FILE_EXPORTER_PATH="/path/to/copilot-otel.jsonl"
 export GROK_HOME="/path/to/grok-home"
 export ZCODE_HOME="/path/to/zcode-home"
 export DSH_HOME="/path/to/dsh-home"
-export CHISEL_SESSION_DB="/path/to/devin-cli/sessions.db"
+export DEVIN_DATA_DIR="/path/to/devin-cli"
 ```
 
 Directory variables can contain comma-separated directories, except `COPILOT_HOME` and `GROK_HOME`, which take a single root. `COPILOT_OTEL_FILE_EXPORTER_PATH` points to one JSONL file, and `ZCODE_HOME` and `DSH_HOME` support multiple roots and deduplicate them:

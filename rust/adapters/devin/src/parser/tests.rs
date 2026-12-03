@@ -10,9 +10,7 @@ fn row(chat_message: &str) -> DevinUsageRow {
     }
 }
 
-fn convert(
-    row: DevinUsageRow,
-) -> std::result::Result<Option<(String, LoadedEntry)>, RowRejection> {
+fn convert(row: DevinUsageRow) -> std::result::Result<Option<(String, LoadedEntry)>, RowRejection> {
     row_to_entry(
         row,
         &JiffTimeZone::UTC,

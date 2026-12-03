@@ -17,7 +17,10 @@ fn insert_session(
     .expect("failed to insert Devin session");
 }
 
-#[expect(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "Fixture rows specify each token bucket independently"
+)]
 fn insert_assistant(
     db: &sqlite::Connection,
     row_id: i64,
@@ -147,5 +150,5 @@ pub(crate) fn seed(root: &Path) -> Vec<(&'static str, Vec<OsString>)> {
     .expect("failed to insert Devin user row");
     drop(db);
 
-    vec![("CHISEL_SESSION_DB", vec![path.into_os_string()])]
+    vec![("DEVIN_DATA_DIR", vec![root.join("devin").into_os_string()])]
 }

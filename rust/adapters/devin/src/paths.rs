@@ -1,18 +1,13 @@
+use ccusage_adapter_common::roots::RootsEnv;
 use std::{collections::HashSet, path::PathBuf};
 
-use ccusage_core::{Diagnostics, cli::environment::Environment};
+use ccusage_core::cli::environment::Environment;
 
-use crate::{Result, cli::SharedArgs, debug_log};
+use crate::Result;
 
-pub(crate) const DEVIN_DB_ENV: &str = "CHISEL_SESSION_DB";
+pub(crate) const DEVIN_DATA_DIR: &str = "DEVIN_DATA_DIR";
+#[cfg(not(windows))]
 const XDG_DATA_HOME_ENV: &str = "XDG_DATA_HOME";
-
-fn configured_db_path(environment: &Environment) -> Option<PathBuf> {
-    environment
-        .var_os(DEVIN_DB_ENV)
-        .filter(|value| !value.is_empty())
-        .map(PathBuf::from)
-}
 
 fn data_roots(environment: &Environment) -> Vec<PathBuf> {
     #[cfg(windows)]
@@ -40,7 +35,8 @@ fn data_roots(environment: &Environment) -> Vec<PathBuf> {
     data_roots
 }
 
-fn collect_db_paths(environment: &Environment, diagnostics: &Diagnostics) -> Vec<PathBuf> {
+fn discover_databases(environment: &Environment) -> Vec<PathBuf> {
+    let diagnostics = ccusage_core::Diagnostics::new("devin");
     let mut pending = data_roots(environment);
     let mut visited = HashSet::new();
     let mut databases = Vec::new();
@@ -56,7 +52,7 @@ fn collect_db_paths(environment: &Environment, diagnostics: &Diagnostics) -> Vec
             continue;
         }
         pending.extend(
-            ccusage_adapter_common::dir_entries(&dir, diagnostics)
+            ccusage_adapter_common::dir_entries(&dir, &diagnostics)
                 .into_iter()
                 .filter_map(|(path, kind)| kind.is_dir().then_some(path)),
         );
@@ -67,42 +63,29 @@ fn collect_db_paths(environment: &Environment, diagnostics: &Diagnostics) -> Vec
     databases
 }
 
-pub(super) fn db_paths(shared: &SharedArgs, diagnostics: &Diagnostics) -> Result<Vec<PathBuf>> {
-    let environment = Environment::current();
-    let discovered = collect_db_paths(&environment, diagnostics);
-    if let Some(configured) = configured_db_path(&environment) {
-        if configured.is_file() {
-            // NOTE(2026-11-28): Devin CLI exports CHISEL_SESSION_DB into every session shell
-            // pointing at the running instance's database, so treat the variable as an
-            // override only when it names a database outside the discovered locations.
-            let identity = crate::cli::home::path_identity(&configured);
-            if discovered
-                .iter()
-                .any(|path| crate::cli::home::path_identity(path) == identity)
-            {
-                return Ok(discovered);
-            }
-            return Ok(vec![configured]);
-        }
-        debug_log(
-            shared,
-            format!(
+pub(super) fn db_paths() -> Result<Vec<PathBuf>> {
+    let Some(roots) = RootsEnv::List(DEVIN_DATA_DIR).configured() else {
+        return Ok(discover_databases(&Environment::current()));
+    };
+    let mut seen = HashSet::new();
+    let mut paths = Vec::new();
+    for root in roots {
+        let path = root.join("sessions.db");
+        if !path.is_file() {
+            return Err(ccusage_core::cli_error(format!(
                 "Configured Devin CLI database is not a file: {}",
-                configured.display()
-            ),
-        );
-        return Ok(Vec::new());
+                path.display()
+            )));
+        }
+        if seen.insert(crate::cli::home::path_identity(&path)) {
+            paths.push(path);
+        }
     }
-    Ok(discovered)
+    Ok(paths)
 }
 
 pub(crate) fn has_data() -> bool {
-    let environment = Environment::current();
-    match configured_db_path(&environment) {
-        Some(configured) if configured.is_file() => true,
-        Some(_) => false,
-        None => !collect_db_paths(&environment, &Diagnostics::new("devin")).is_empty(),
-    }
+    db_paths().is_ok_and(|paths| !paths.is_empty())
 }
 
 #[cfg(test)]

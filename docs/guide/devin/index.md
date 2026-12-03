@@ -22,30 +22,17 @@ By default, ccusage reads:
 
 ```text
 ${XDG_DATA_HOME:-~/.local/share}/devin/cli/sessions.db
-~/.local/share/devin-switch/*/devin/cli/sessions.db
 ```
 
 On Windows, the default is `%APPDATA%\devin\cli\sessions.db`.
 
-Accounts with their own data directory keep their own database. The
-`devin-switch` launcher points `XDG_DATA_HOME` at
-`~/.local/share/devin-switch/<account>` per account while the default location
-keeps serving the remaining account. ccusage merges every database it finds in
-these locations into one report and counts each generation once across all of
-them.
+Focused reports automatically combine stores ending in `devin/cli/sessions.db` under the user data directories (XDG data home and the default local share directory on Unix, application data on Windows). Discovery skips nested directory symlinks.
 
-Set `CHISEL_SESSION_DB` to the exact database file when you want to report on
-one database alone, such as a copied or archived file outside the discovered
-locations:
+Set `DEVIN_DATA_DIR` to a comma-separated list of directories containing `sessions.db` to combine accounts or archives. Reports count a shared `message_id` once across the selected databases.
 
 ```bash
-CHISEL_SESSION_DB=/path/to/sessions.db ccusage devin daily
+DEVIN_DATA_DIR="/archive/personal,/archive/work" ccusage devin daily
 ```
-
-Devin CLI exports `CHISEL_SESSION_DB` into every session shell pointing at the
-running instance's database. When that file is one of the discovered locations
-the variable changes nothing, so reports run inside a Devin session still merge
-all databases.
 
 The database stores session metadata in `sessions` and a branching message graph
 in `message_nodes`. Assistant message rows carry usage in
@@ -107,7 +94,7 @@ for the machine-readable report shape.
 ## Troubleshooting
 
 ::: details No Devin CLI usage data found
-Ensure `${XDG_DATA_HOME:-~/.local/share}/devin/cli/sessions.db` exists, or set `CHISEL_SESSION_DB` to the exact database file. Use `--debug` to see database access and row-level rejection diagnostics.
+Ensure `${XDG_DATA_HOME:-~/.local/share}/devin/cli/sessions.db` exists, or set `DEVIN_DATA_DIR` to its containing directory. Use `--debug` to see database access and row-level rejection diagnostics.
 :::
 
 ::: details Costs showing as $0.00
