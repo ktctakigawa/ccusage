@@ -226,6 +226,13 @@ agents! {
     Devin => "devin", "Devin CLI", &[];
 }
 
+pub fn unified_agent_names() -> impl Iterator<Item = &'static str> {
+    AGENTS
+        .iter()
+        .filter(|spec| spec.id != AgentId::Devin)
+        .map(|spec| spec.name)
+}
+
 impl AgentId {
     pub fn from_colon_command(command: &str) -> Option<(Self, &str)> {
         let (name, report) = command.split_once(':')?;

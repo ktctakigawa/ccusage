@@ -622,11 +622,37 @@ fn exported_fixture_replays_the_unified_report() {
         .collect();
     assert_eq!(
         reported,
-        AGENTS.iter().map(|matrix| matrix.agent).collect(),
-        "every agent's seed is visible through the exported environment"
+        ccusage_cli::unified_agent_names().collect(),
+        "only unified sources appear in the exported report"
     );
     assert_eq!(manifest["window"]["since"], golden::WINDOW_SINCE);
     assert_eq!(manifest["window"]["until"], golden::WINDOW_UNTIL);
+}
+
+#[test]
+fn unified_reports_ignore_an_unreadable_devin_database() {
+    let fixture = Fixture::new();
+    let dir = fixture.root().join("invalid-devin");
+    std::fs::create_dir(&dir).unwrap();
+    std::fs::write(dir.join("sessions.db"), b"invalid SQLite file").unwrap();
+    for report in ["daily", "weekly", "monthly", "session"] {
+        let run = |directory: &std::path::Path| {
+            golden::hermetic_command(fixture.root(), &[], golden::WIDE_COLUMNS)
+                .env("DEVIN_DATA_DIR", directory)
+                .args([report, "--offline", "--json", "--debug"])
+                .output()
+                .unwrap()
+        };
+        let actual = run(&dir);
+        let expected = run(&fixture.root().join("missing-devin"));
+        assert_eq!(actual.status.code(), expected.status.code());
+        assert_eq!(actual.stdout, expected.stdout);
+        assert!(
+            !String::from_utf8_lossy(&actual.stderr)
+                .to_ascii_lowercase()
+                .contains("devin")
+        );
+    }
 }
 
 #[test]

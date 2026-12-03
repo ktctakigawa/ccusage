@@ -1,11 +1,11 @@
 use ccusage_adapter_common::source::UsageSource;
 
 use crate::adapter::{
-    amp, antigravity, claude, cline, codebuff, codex, copilot, devin, droid, dsh, gemini, goose,
-    grok, hermes, kilo, kimi, openclaw, opencode, pi, qwen, zcode,
+    amp, antigravity, claude, cline, codebuff, codex, copilot, droid, dsh, gemini, goose, grok,
+    hermes, kilo, kimi, openclaw, opencode, pi, qwen, zcode,
 };
 
-pub(super) static SOURCES: [&dyn UsageSource; 21] = [
+pub(super) static SOURCES: [&dyn UsageSource; 20] = [
     &claude::SOURCE,
     &codex::SOURCE,
     &opencode::SOURCE,
@@ -26,7 +26,6 @@ pub(super) static SOURCES: [&dyn UsageSource; 21] = [
     &zcode::SOURCE,
     &cline::SOURCE,
     &dsh::SOURCE,
-    &devin::SOURCE,
 ];
 
 #[cfg(test)]
@@ -36,6 +35,9 @@ mod tests {
     #[test]
     fn registry_matches_the_cli_source_order() {
         let registered = SOURCES.iter().map(|source| source.id()).collect::<Vec<_>>();
-        assert_eq!(registered, ccusage_core::cli::BUILT_IN_AGENT_NAMES);
+        assert_eq!(
+            registered,
+            ccusage_cli::unified_agent_names().collect::<Vec<_>>()
+        );
     }
 }

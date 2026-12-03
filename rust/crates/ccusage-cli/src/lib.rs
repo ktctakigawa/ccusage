@@ -7,7 +7,7 @@ mod types;
 
 pub use agents::{
     AGENTS, AgentCommandKind, AgentId, AgentSpec, BUILT_IN_AGENT_NAMES, BlocksOption,
-    ClaudeStatuslineOption, CodexStatuslineOption, StandardAgent,
+    ClaudeStatuslineOption, CodexStatuslineOption, StandardAgent, unified_agent_names,
 };
 pub use ccusage_environment as environment;
 pub use date::{DateBound, DayLabel, IsoDate, parse_digits, weekday_from_epoch_days};

@@ -1,15 +1,15 @@
 use std::ffi::OsString;
 
+use ccusage_cli::unified_agent_names;
 use ccusage_cli::{AgentCommandArgs, CliConfig, SourceArgs};
 use ccusage_config::ConfigContext;
-use ccusage_core::cli::BUILT_IN_AGENT_NAMES;
 
 pub(crate) fn resolve(
     unified: &mut AgentCommandArgs,
     args: &[OsString],
     config: &ConfigContext,
 ) -> Result<(), String> {
-    for agent in BUILT_IN_AGENT_NAMES {
+    for agent in unified_agent_names() {
         let view = config.for_dependency(agent);
         let report = super::try_parse_report_with(
             args.to_vec(),
@@ -20,7 +20,7 @@ pub(crate) fn resolve(
         )
         .map_err(|message| format!("{message} (in {agent} config)"))?;
         let mut options = view.agent_options(agent);
-        if *agent == "claude" {
+        if agent == "claude" {
             options.claude_project = report.options.claude_project.or(options.claude_project);
         }
         unified.sources.insert(

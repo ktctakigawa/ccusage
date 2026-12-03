@@ -17,12 +17,10 @@ A source is a good fit when its local files include most of the following:
 
 Local transcript text alone is not enough. A transcript can be useful for debugging, but it does not reveal tokenizer behavior, hidden system context, cached input, tool-call overhead, or provider-side accounting.
 
-## Unsupported Sources Investigated
+## Sources with report limitations
 
-::: details Why is Devin CLI not supported?
-Devin CLI usage information appears to live in Devin's cloud service rather than in a local usage log that ccusage can read. The locally available data did not provide direct access to historical token usage or costs.
-
-ccusage is a local, read-only analyzer. It does not scrape private cloud services or depend on undocumented authenticated APIs for user usage history. If Devin adds a local export with timestamps, sessions, models, and token counts, support can be revisited.
+::: details Why does Devin CLI require a focused report?
+Devin CLI records token counts in a local SQLite database. Reading it requires a full scan, so run a [focused Devin report](/guide/devin/) to include those records.
 :::
 
 ## Can These Be Added Later?

@@ -1,8 +1,7 @@
 # ccusage-adapter-devin
 
 The Devin CLI adapter reads assistant model-call records from Devin CLI's local
-SQLite session database and turns them into the entries used by focused and
-unified reports.
+SQLite session database and turns them into the entries used by focused Devin reports.
 
 ## Data source
 

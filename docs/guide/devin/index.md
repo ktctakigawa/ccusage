@@ -1,8 +1,7 @@
 # Devin CLI Data Source
 
 ccusage reads assistant model-call records from Devin CLI's local SQLite session
-database and exposes the same focused and unified reports as the other supported
-sources.
+database and provides focused usage reports.
 
 ## Usage
 
@@ -13,8 +12,7 @@ ccusage devin monthly
 ccusage devin session
 ```
 
-Use `ccusage daily`, `ccusage weekly`, `ccusage monthly`, or `ccusage session`
-to include detected Devin CLI data in a unified report.
+Unified reports skip Devin because even a date-filtered report scans the entire message history.
 
 ## Data Location
 

@@ -19,7 +19,7 @@ Modern coding (agent) CLI usage is split across several local data formats. That
 
 ccusage reads the local usage files that coding CLIs already generate and provides:
 
-- **All Sources by Default** - Claude Code, Codex, OpenCode, Amp, Droid, Codebuff, Cline, Hermes Agent, pi-agent, Goose, OpenClaw, Kilo, Kimi, Qwen, GitHub Copilot CLI, Gemini CLI, Antigravity, Grok Build CLI, ZCode, DeepSeek Harness, and Devin CLI in one CLI
+- **All Sources by Default** - Claude Code, Codex, OpenCode, Amp, Droid, Codebuff, Cline, Hermes Agent, pi-agent, Goose, OpenClaw, Kilo, Kimi, Qwen, GitHub Copilot CLI, Gemini CLI, Antigravity, Grok Build CLI, ZCode, and DeepSeek Harness in one CLI. Devin CLI supports focused reports only
 - **Usage Views** - Daily, weekly, monthly, and session-based breakdowns
 - **Cost Analysis** - Estimated costs based on token usage and model pricing
 - **Focused Data Source Views** - Start with all detected sources, then narrow the same usage views to one source when needed
@@ -94,7 +94,7 @@ ccusage reads from local coding CLI data directories:
 | Grok Build CLI   | `grok`        | `${GROK_HOME:-~/.grok}`                                                                                   |
 | ZCode            | `zcode`       | `${ZCODE_HOME:-~/.zcode}`                                                                                 |
 | DeepSeek Harness | `dsh`         | `${DSH_HOME:-~/.dsh}`                                                                                     |
-| Devin CLI        | `devin`       | `${XDG_DATA_HOME:-~/.local/share}/devin/cli/sessions.db` and `devin-switch` accounts, or `CHISEL_SESSION_DB` |
+| Devin CLI        | `devin`       | `${XDG_DATA_HOME:-~/.local/share}/devin/cli/sessions.db` or `DEVIN_DATA_DIR` (focused reports only) |
 
 For OpenCode, `${XDG_DATA_HOME:-$HOME/.local/share}/opencode` is the default-path fallback. When set, `OPENCODE_DATA_DIR` overrides that path; an explicitly empty value disables fallback discovery.
 

@@ -5,7 +5,7 @@ use serde_json::json;
 use super::{plan::load_specs, *};
 use crate::{
     adapter::codex,
-    cli::{BUILT_IN_AGENT_NAMES, CodexSpeed, CostMode},
+    cli::{CodexSpeed, CostMode},
     report::sort_rows,
     sources::SOURCES,
     tests::{NO_SOURCES, aggregate_periods},
@@ -108,7 +108,10 @@ fn sources_start_loading_in_registry_order() {
     let pricing = BTreeMap::new();
     let specs = load_specs(LoadKind::Day, &sources, &pricing);
     let agents = specs.iter().map(|spec| spec.agent).collect::<Vec<_>>();
-    assert_eq!(agents, BUILT_IN_AGENT_NAMES);
+    assert_eq!(
+        agents,
+        ccusage_cli::unified_agent_names().collect::<Vec<_>>()
+    );
 }
 
 #[test]
@@ -137,8 +140,8 @@ fn pricing_maps_exclude_sources_that_load_their_own_pricing() {
             "{agent} has its own pricing map"
         );
     }
-    for agent in BUILT_IN_AGENT_NAMES {
-        if !["claude", "opencode"].contains(agent) {
+    for agent in ccusage_cli::unified_agent_names() {
+        if !["claude", "opencode"].contains(&agent) {
             assert!(
                 pricing_by_source.contains_key(agent),
                 "{agent} needs a pricing map"
@@ -353,7 +356,7 @@ fn isolated_source_environment_with_pi_agent_dir(
         ("ANTIGRAVITY_DATA_DIR", None),
         ("CLINE_DATA_DIR", None),
         ("DSH_HOME", None),
-        ("CHISEL_SESSION_DB", None),
+        ("DEVIN_DATA_DIR", None),
         ("APPDATA", None),
         (
             "XDG_CONFIG_HOME",
